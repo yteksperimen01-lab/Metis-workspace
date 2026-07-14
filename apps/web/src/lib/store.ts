@@ -23,6 +23,7 @@ function mockTask(
   department: string,
   assigneeId: string,
   priority: Task['priority'] = 'medium',
+  result: string | null = null,
 ): Task {
   return {
     id,
@@ -36,7 +37,7 @@ function mockTask(
     createdBy: 'agent-ceo',
     parentTaskId: null,
     workflowId: null,
-    result: null,
+    result,
     history: [{ status: 'created', at: NOW, by: 'agent-ceo' }],
     createdAt: NOW,
     updatedAt: NOW,
@@ -46,8 +47,24 @@ function mockTask(
 const MOCK_TASKS: Task[] = [
   mockTask('task-1', 'Draft Q3 newsletter copy', 'executing', 'marketing', 'agent-copywriter', 'high'),
   mockTask('task-2', 'Competitor pricing research', 'completed', 'marketing', 'agent-market-researcher'),
-  mockTask('task-3', 'July social media calendar', 'waiting_approval', 'marketing', 'agent-social-media', 'high'),
-  mockTask('task-4', 'Follow up with inbound leads', 'waiting_approval', 'sales', 'agent-sales-specialist', 'urgent'),
+  mockTask(
+    'task-3',
+    'July social media calendar',
+    'waiting_approval',
+    'marketing',
+    'agent-social-media',
+    'high',
+    'Mon 21/7 — Launch teaser: "Something big lands this week 👀 #MetisLaunch"\nWed 23/7 — Feature spotlight: 60-sec demo clip of the new dashboard\nFri 25/7 — Customer quote graphic + early-bird CTA (link in bio)\nSun 27/7 — Behind-the-scenes thread: how the team built it',
+  ),
+  mockTask(
+    'task-4',
+    'Follow up with inbound leads',
+    'waiting_approval',
+    'sales',
+    'agent-sales-specialist',
+    'urgent',
+    'Subject: Great meeting you at the webinar!\n\nHi {{first_name}},\n\nThanks for joining our session on AI workforces. Based on the questions you asked, I think a 20-minute walkthrough of METIS would be worth your time.\n\nWould Tuesday 10:00 or Thursday 14:00 work for you?\n\nBest,\nSales Team',
+  ),
   mockTask('task-5', 'Weekly pipeline report', 'reviewing', 'sales', 'agent-sales-manager'),
   mockTask('task-6', 'Landing page A/B test copy', 'assigned', 'marketing', 'agent-copywriter'),
   mockTask('task-7', 'Prospect list enrichment', 'completed', 'sales', 'agent-sales-specialist'),

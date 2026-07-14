@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BarList, Card, PageHeader, StatTile, StatusBadge } from '../components/ui';
+import { BarList, Card, PageHeader, PreviewBox, StatTile, StatusBadge } from '../components/ui';
 import { agentName, useMetisStore } from '../lib/store';
 
 export default function OverviewPage() {
@@ -47,6 +47,7 @@ export default function OverviewPage() {
                     <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                       {a.reason} · requested by {agentName(agents, a.requestedBy)}
                     </div>
+                    {task?.result ? <PreviewBox content={task.result} /> : null}
                     <div className="mt-2 flex gap-2">
                       <button
                         onClick={() => decideApproval(a.id, true)}

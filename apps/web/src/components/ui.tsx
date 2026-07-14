@@ -63,6 +63,23 @@ export function StatusBadge({ status }: { status: TaskStatus }) {
 }
 
 /**
+ * Preview box: shows an agent's output (draft email, social posts, ...)
+ * so a human can inspect exactly what they are approving.
+ */
+export function PreviewBox({ content, label = 'Preview output' }: { content: string; label?: string }) {
+  return (
+    <div className="mt-2 rounded-md border border-[var(--hairline)] bg-[var(--page)]">
+      <div className="border-b border-[var(--hairline)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-wide text-[var(--ink-muted)]">
+        {label}
+      </div>
+      <pre className="max-h-48 overflow-y-auto whitespace-pre-wrap px-3 py-2 font-sans text-xs leading-relaxed text-[var(--ink-secondary)]">
+        {content}
+      </pre>
+    </div>
+  );
+}
+
+/**
  * Single-series horizontal bar list (magnitude comparison). One hue, thin
  * marks, rounded data-end, direct value labels in ink — no legend needed.
  */
