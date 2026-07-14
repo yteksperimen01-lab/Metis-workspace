@@ -155,6 +155,14 @@ const MOCK_LOGS: LogEntry[] = [
   { id: 'log-7', at: '09:15:08', agentId: 'agent-market-researcher', message: 'Competitor research stored to department memory', level: 'info' },
 ];
 
+export interface CreateWorkflowInput {
+  name: string;
+  description: string;
+  department: string;
+  schedule: string | null;
+  humanGate: boolean;
+}
+
 interface MetisState {
   agents: Agent[];
   departments: Department[];
@@ -164,6 +172,7 @@ interface MetisState {
   approvals: Approval[];
   logs: LogEntry[];
   decideApproval: (id: string, approved: boolean) => void;
+  addWorkflow: (input: CreateWorkflowInput) => void;
 }
 
 export const useMetisStore = create<MetisState>((set) => ({
@@ -174,6 +183,27 @@ export const useMetisStore = create<MetisState>((set) => ({
   workflows: MOCK_WORKFLOWS,
   approvals: MOCK_APPROVALS,
   logs: MOCK_LOGS,
+  addWorkflow: (input) =>
+    set((state) => {
+      const now = new Date().toISOString();
+      const workflow: Workflow = {
+        id: `wf-${Date.now().toString(36)}`,
+        workspaceId: 'default',
+        name: input.name,
+        description: input.description || 'No description yet',
+        status: 'draft',
+        department: input.department,
+        steps: WORKFLOW_STAGES.map((stage) => ({
+          stage,
+          agentId: null,
+          humanGate: stage === 'approval' && input.humanGate,
+        })),
+        schedule: input.schedule,
+        createdAt: now,
+        updatedAt: now,
+      };
+      return { workflows: [workflow, ...state.workflows] };
+    }),
   decideApproval: (id, approved) =>
     set((state) => {
       const approval = state.approvals.find((a) => a.id === id);

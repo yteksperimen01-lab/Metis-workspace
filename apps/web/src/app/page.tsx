@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BarList, Card, PageHeader, PreviewBox, StatTile, StatusBadge } from '../components/ui';
+import { BarList, Card, PreviewBox, StatTile, StatusBadge } from '../components/ui';
 import { agentName, useMetisStore } from '../lib/store';
 
 export default function OverviewPage() {
@@ -20,10 +20,36 @@ export default function OverviewPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Overview"
-        subtitle="Your AI workforce at a glance — hierarchical delegation with human approval gates"
-      />
+      <div className="relative mb-5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#076653] to-[#0c342c] p-6 text-[#fffdee]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(227,239,38,0.28),transparent_65%)]"
+        />
+        <div className="text-lg font-semibold tracking-tight">Good morning, Rebimani 👋</div>
+        <p className="mt-1 max-w-xl text-sm text-[#fffdee]/75">
+          Your AI workforce ran {tasks.length} tasks today across {enabledDepts.length} departments.
+          {pending.length > 0
+            ? ` ${pending.length} need${pending.length === 1 ? 's' : ''} your approval below.`
+            : ' Nothing needs your attention right now.'}
+        </p>
+        <div className="relative mt-4 flex flex-wrap gap-6">
+          {[
+            [String(agents.length), 'agents on duty', false],
+            [String(active.length), 'tasks in flight', false],
+            [String(pending.length), 'awaiting approval', true],
+            [String(completed.length), 'completed', false],
+          ].map(([n, label, accent]) => (
+            <div key={label as string}>
+              <div
+                className={`text-2xl font-semibold tabular-nums ${accent ? 'text-[var(--accent)]' : ''}`}
+              >
+                {n}
+              </div>
+              <div className="text-xs text-[#fffdee]/70">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile label="Agents" value={String(agents.length)} hint={`${enabledDepts.length} departments active`} />

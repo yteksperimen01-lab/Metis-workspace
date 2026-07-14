@@ -19,13 +19,20 @@ const NAV = [
 export function Sidebar() {
   const pathname = usePathname();
   return (
-    <aside className="min-h-screen w-56 shrink-0 bg-[var(--sidebar)] px-3 py-5">
+    <aside className="min-h-screen w-56 shrink-0 bg-gradient-to-b from-[#041b16] to-[#0c342c] px-3 py-5">
       <div className="px-3 pb-6">
-        <div className="flex items-center gap-2 text-lg font-semibold tracking-tight text-[#fffdee]">
-          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+        <div className="flex items-center gap-2.5 text-lg font-semibold tracking-wide text-[#fffdee]">
+          <span
+            aria-hidden
+            className="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[#9fc93a] text-xs font-extrabold text-[#06231d]"
+          >
+            M
+          </span>
           METIS
         </div>
-        <div className="text-xs text-[#7fa094]">AI Workforce OS · alpha</div>
+        <div className="pl-[34px] text-[10px] uppercase tracking-widest text-[#7fa094]">
+          AI Workforce OS
+        </div>
       </div>
       <nav className="space-y-0.5">
         {NAV.map((item) => {

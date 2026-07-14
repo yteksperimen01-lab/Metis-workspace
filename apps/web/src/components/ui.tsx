@@ -15,7 +15,7 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle?: stri
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-lg border border-[var(--hairline)] bg-[var(--surface-1)] p-4 ${className}`}
+      className={`rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] p-4 shadow-[0_1px_2px_rgba(6,35,29,0.05),0_4px_14px_rgba(6,35,29,0.05)] ${className}`}
     >
       {children}
     </div>
