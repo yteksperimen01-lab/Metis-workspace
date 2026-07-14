@@ -1,0 +1,20 @@
+{
+  "name": "metis",
+  "version": "1.0.0-alpha",
+  "private": true,
+  "description": "METIS — AI Workforce Operating System. Hierarchical multi-agent platform.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @metis/shared && npm run build -w @metis/api && npm run build -w @metis/web",
+    "typecheck": "npm run typecheck -w @metis/shared && npm run typecheck -w @metis/api && npm run typecheck -w @metis/web",
+    "dev:api": "npm run start:dev -w @metis/api",
+    "dev:web": "npm run dev -w @metis/web",
+    "test": "npm run test -w @metis/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
