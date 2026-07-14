@@ -19,10 +19,13 @@ const NAV = [
 export function Sidebar() {
   const pathname = usePathname();
   return (
-    <aside className="w-56 shrink-0 border-r border-[var(--hairline)] bg-[var(--surface-1)] min-h-screen px-3 py-5">
+    <aside className="min-h-screen w-56 shrink-0 bg-[var(--sidebar)] px-3 py-5">
       <div className="px-3 pb-6">
-        <div className="text-lg font-semibold tracking-tight">METIS</div>
-        <div className="text-xs text-[var(--ink-muted)]">AI Workforce OS · alpha</div>
+        <div className="flex items-center gap-2 text-lg font-semibold tracking-tight text-[#fffdee]">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+          METIS
+        </div>
+        <div className="text-xs text-[#7fa094]">AI Workforce OS · alpha</div>
       </div>
       <nav className="space-y-0.5">
         {NAV.map((item) => {
@@ -33,8 +36,8 @@ export function Sidebar() {
               href={item.href}
               className={`block rounded-md px-3 py-1.5 text-sm ${
                 active
-                  ? 'bg-[#eef4fc] font-medium text-[#184f95]'
-                  : 'text-[var(--ink-secondary)] hover:bg-[#f3f3f0]'
+                  ? 'bg-[var(--sidebar-raise)] font-medium text-[var(--accent)]'
+                  : 'text-[#b9d2c8] hover:bg-[var(--sidebar-raise)] hover:text-[#fffdee]'
               }`}
             >
               {item.label}

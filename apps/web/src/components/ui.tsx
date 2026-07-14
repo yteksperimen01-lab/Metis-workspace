@@ -79,7 +79,7 @@ export function BarList({
       {data.map((d) => (
         <div key={d.label} className="grid grid-cols-[8rem_1fr_2rem] items-center gap-3 text-sm">
           <span className="truncate text-[var(--ink-secondary)]">{d.label}</span>
-          <div className="h-3 rounded-sm bg-[#f3f3f0]" role="img" aria-label={`${d.label}: ${d.value}`}>
+          <div className="h-3 rounded-sm bg-[var(--tint)]" role="img" aria-label={`${d.label}: ${d.value}`}>
             <div
               className="h-3 rounded-sm"
               style={{ width: `${(d.value / max) * 100}%`, backgroundColor: d.color ?? color }}

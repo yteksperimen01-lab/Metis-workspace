@@ -4,14 +4,24 @@
 
 :root {
   color-scheme: light;
-  /* viz roles — reference palette (light) */
-  --surface-1: #fcfcfb;
-  --page: #f9f9f7;
-  --ink-primary: #0b0b0b;
-  --ink-secondary: #52514e;
-  --ink-muted: #898781;
-  --hairline: #e1e0d9;
-  --series-1: #2a78d6;
+  /* brand palette — green/lime gradient set */
+  --page: #fffdee;          /* lightest step: page plane */
+  --surface-1: #fffefa;     /* card / chart surface */
+  --sidebar: #06231d;       /* darkest step */
+  --sidebar-raise: #0c342c; /* dark step: hover/active on sidebar */
+  --brand: #076653;         /* primary actions, links */
+  --brand-strong: #0c342c;  /* hover state of primary actions */
+  --accent: #e3ef26;        /* lime accent — never body text */
+  --tint: #e2fbce;          /* soft green wash: pills, tracks */
+
+  /* ink on light surfaces */
+  --ink-primary: #06231d;
+  --ink-secondary: #33534a;
+  --ink-muted: #6f8579;
+  --hairline: #dcead9;
+
+  /* viz roles — series validated against --surface-1 (chroma/contrast) */
+  --series-1: #09855a;
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;

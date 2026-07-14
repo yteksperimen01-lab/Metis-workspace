@@ -50,13 +50,13 @@ export default function OverviewPage() {
                     <div className="mt-2 flex gap-2">
                       <button
                         onClick={() => decideApproval(a.id, true)}
-                        className="rounded-md bg-[#184f95] px-3 py-1 text-xs font-medium text-white hover:bg-[#104281]"
+                        className="rounded-md bg-[var(--brand)] px-3 py-1 text-xs font-medium text-white hover:bg-[var(--brand-strong)]"
                       >
                         Approve
                       </button>
                       <button
                         onClick={() => decideApproval(a.id, false)}
-                        className="rounded-md border border-[var(--hairline)] px-3 py-1 text-xs hover:bg-[#f3f3f0]"
+                        className="rounded-md border border-[var(--hairline)] px-3 py-1 text-xs hover:bg-[var(--tint)]"
                       >
                         Request rework
                       </button>
@@ -80,7 +80,7 @@ export default function OverviewPage() {
               </li>
             ))}
           </ul>
-          <Link href="/tasks" className="mt-3 inline-block text-xs text-[#184f95] hover:underline">
+          <Link href="/tasks" className="mt-3 inline-block text-xs text-[var(--brand)] hover:underline">
             All tasks →
           </Link>
         </Card>

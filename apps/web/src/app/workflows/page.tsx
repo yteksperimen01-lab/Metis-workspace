@@ -47,7 +47,7 @@ export default function WorkflowsPage() {
                     className={`rounded-full px-2 py-0.5 ${
                       step.humanGate
                         ? 'border border-[var(--status-warning)] text-[var(--ink-secondary)]'
-                        : 'bg-[#f3f3f0] text-[var(--ink-secondary)]'
+                        : 'bg-[var(--tint)] text-[var(--ink-secondary)]'
                     }`}
                     title={step.humanGate ? 'Human approval gate' : undefined}
                   >

@@ -57,7 +57,7 @@ export default function AgentsPage() {
                       {agent.skills.map((s) => (
                         <span
                           key={s}
-                          className="rounded-full bg-[#f3f3f0] px-2 py-0.5 text-xs text-[var(--ink-secondary)]"
+                          className="rounded-full bg-[var(--tint)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]"
                         >
                           {s}
                         </span>
